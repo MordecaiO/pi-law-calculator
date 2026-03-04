@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PI Settlement Estimator | caiSystems</title>
+    <meta
+      name="description"
+      content="Free personal injury settlement estimator for PI attorneys. Instant settlement range calculations based on state law, injury type, and economic damages."
+    />
+    <link rel="icon" type="image/png" href="caisystems-logo.png" />
+
+    <!-- Tailwind CDN — custom colors defined after load -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: "#1e3a5f",
+              gold: "#c9a84c",
+            },
+            fontFamily: {
+              sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* ── Print / PDF Export ─────────────────────────────────── */
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+        .print-only {
+          display: block !important;
+        }
+        body {
+          font-size: 11px;
+          background: white !important;
+        }
+        .shadow,
+        .shadow-sm,
+        .shadow-md,
+        .shadow-lg {
+          box-shadow: none !important;
+        }
+        .rounded-xl,
+        .rounded-lg,
+        .rounded-md {
+          border-radius: 4px !important;
+        }
+        main {
+          max-width: 100% !important;
+          padding: 0 !important;
+        }
+      }
+      .print-only {
+        display: none;
+      }
+
+      /* ── Range Slider ───────────────────────────────────────── */
+      input[type="range"] {
+        accent-color: #1e3a5f;
+        width: 100%;
+        cursor: pointer;
+      }
+
+      /* ── Step Transition Animation ──────────────────────────── */
+      .step-enter {
+        animation: fadeSlide 0.25s ease-out;
+      }
+      @keyframes fadeSlide {
+        from {
+          opacity: 0;
+          transform: translateX(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      /* ── Global ─────────────────────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ── Currency input number formatting ───────────────────── */
+      input.currency-field::-webkit-outer-spin-button,
+      input.currency-field::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+      }
+      input.currency-field[type="number"] {
+        -moz-appearance: textfield;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 min-h-screen">
+    <div id="root"></div>
+
+    <!-- React 18 -->
+    <script
+      src="https://unpkg.com/react@18/umd/react.development.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+      crossorigin
+    ></script>
+
+    <!-- Babel Standalone (compiles JSX in-browser) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!--
+    NOTE: app.jsx is loaded via Babel's src attribute.
+    This requires an HTTP server — it won't work when opened as a file:// URL.
+    Local dev: run  npx serve .  or  python -m http.server 8080  in this directory.
+    Production: deploy both files to Cloudflare Pages (connect GitHub repo).
+  -->
+    <script type="text/babel" src="app.jsx" data-type="module"></script>
+  </body>
+</html>
